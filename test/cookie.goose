@@ -6,14 +6,17 @@
 
 import std;
 import http from "..";
-import net from "SorinS/netgoose@v0.7.0";
-import bignum from "SorinS/bigmongoose@v0.7.0";
-import asn1 from "SorinS/asn1goose@v0.7.0";
-import x509 from "SorinS/x509goose@v0.7.0";
-import tls from "SorinS/tlsgoose@v0.7.0";
-import ntlm from "SorinS/ntlmgoose@v0.7.0";
+import entropy from "SorinS/entropygoose@v0.9.1";
+import net from "SorinS/netgoose@v0.9.1";
+import bignum from "SorinS/bigmongoose@v0.9.1";
+import asn1 from "SorinS/asn1goose@v0.9.1";
+import x509 from "SorinS/x509goose@v0.9.1";
+import tls from "SorinS/tlsgoose@v0.9.1";
+import ntlm from "SorinS/ntlmgoose@v0.9.1";
 import http.url;
 import http.cookie;
+import net.ip;
+import net.idna;
 
 var failures = 0;
 
@@ -371,7 +374,7 @@ fn psl_official() {
                 } else {
                     var wl: u8[>..] = [];
                     for ch in want { wl.push(http::lower(ch)); }
-                    let wa, wok = http::to_ascii_host(wl);
+                    let wa, wok = net::to_ascii_host(wl);
                     if !ok || got[..] != wa[..] { print("FAIL psl ", input, ": got ", got, " ok ", ok, ", want ", wa); failures++; }
                 }
             }
