@@ -8,14 +8,14 @@
 
 import std;
 import http from "..";
-import entropy from "SorinS/entropygoose@v0.9.1";
-import net from "SorinS/netgoose@v0.9.1";
-import bignum from "SorinS/bigmongoose@v0.9.1";
-import asn1 from "SorinS/asn1goose@v0.9.1";
-import compress from "SorinS/compressgoose@v0.9.1";
-import x509 from "SorinS/x509goose@v0.9.1";
-import tls from "SorinS/tlsgoose@v0.9.1";
-import ntlm from "SorinS/ntlmgoose@v0.9.1";
+import entropy from "SorinS/entropygoose@v0.9.4";
+import net from "SorinS/netgoose@v0.9.4";
+import bignum from "SorinS/bigmongoose@v0.9.4";
+import asn1 from "SorinS/asn1goose@v0.9.4";
+import compress from "SorinS/compressgoose@v0.9.4";
+import x509 from "SorinS/x509goose@v0.9.4";
+import tls from "SorinS/tlsgoose@v0.9.4";
+import ntlm from "SorinS/ntlmgoose@v0.9.4";
 import compress.gzip;
 import compress.zlib;
 import compress.deflate;

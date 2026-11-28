@@ -8,13 +8,13 @@
 
 import std;
 import http from "..";
-import entropy from "SorinS/entropygoose@v0.9.1";
-import net from "SorinS/netgoose@v0.9.1";
-import bignum from "SorinS/bigmongoose@v0.9.1";
-import asn1 from "SorinS/asn1goose@v0.9.1";
-import x509 from "SorinS/x509goose@v0.9.1";
-import tls from "SorinS/tlsgoose@v0.9.1";
-import ntlm from "SorinS/ntlmgoose@v0.9.1";
+import entropy from "SorinS/entropygoose@v0.9.4";
+import net from "SorinS/netgoose@v0.9.4";
+import bignum from "SorinS/bigmongoose@v0.9.4";
+import asn1 from "SorinS/asn1goose@v0.9.4";
+import x509 from "SorinS/x509goose@v0.9.4";
+import tls from "SorinS/tlsgoose@v0.9.4";
+import ntlm from "SorinS/ntlmgoose@v0.9.4";
 import http.hpack;
 import http.h1;
 
@@ -208,7 +208,7 @@ fn round_trip() {
             format(n, (round * 7 + k) % 9);
             v.append("value ");
             format(v, round * k);
-            for j in (round * 13 + k) % 40 { v.push(('a' as i64 + (j % 26)) as! u8); }
+            for j in (round * 13 + k) % 40 { v.push(('a' + (j % 26)) as! u8); }
             let sensitive = k == 3;
             http::hpack_field(e, enc, n, v, sensitive);
             if sensitive { want.push('!'); }
@@ -284,8 +284,8 @@ fn huff_case(s: const u8[:], how: const u8[:]) -> i64 {
     var n: i64 = 0;
     var bytes: u8[>..] = [];
     for c in s {
-        acc = (acc << (http::HUFF_LEN[c] as u64)) | (http::HUFF_CODE[c] as u64);
-        n += http::HUFF_LEN[c] as i64;
+        acc = (acc << http::HUFF_LEN[c]) | http::HUFF_CODE[c];
+        n += http::HUFF_LEN[c];
     }
     if how == "eos" {
         acc = (acc << 30) | 0x3fffffff;
