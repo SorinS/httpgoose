@@ -8,13 +8,9 @@
 
 import std;
 import http from "..";
-import entropy from "SorinS/entropygoose@v0.9.5";
-import net from "SorinS/netgoose@v0.9.5";
-import bignum from "SorinS/bigmongoose@v0.9.5";
-import asn1 from "SorinS/asn1goose@v0.9.5";
-import x509 from "SorinS/x509goose@v0.9.5";
-import tls from "SorinS/tlsgoose@v0.9.5";
-import ntlm from "SorinS/ntlmgoose@v0.9.5";
+import crypto from "SorinS/goose-crypto@v0.9.6";
+import net from "SorinS/netgoose@v0.9.6";
+import ntlm from "SorinS/ntlmgoose@v0.9.6";
 import http.url;
 
 fn parsed(s: const u8[:]) -> http::Url {

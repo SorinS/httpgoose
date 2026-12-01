@@ -16,11 +16,11 @@ import std;
 import base64;
 import http;
 import url;
-import bignum;
-import bignum.md5;
-import bignum.sha256;
-import bignum.sha512;
-import entropy;
+import crypto.bignum;
+import crypto.bignum.md5;
+import crypto.bignum.sha256;
+import crypto.bignum.sha512;
+import os;
 
 // --- Challenges (§11.2, §11.6.1) -------------------------------------------
 
@@ -278,7 +278,7 @@ fn digest_credentials(out: u8[>..]&, params: const u8[:], user: const u8[:], pas
     var cnonce: u8[>..] = [];
     if cnonce0.len > 0 { cnonce.append(cnonce0); } else {
         var r: u8[16] = [0; 16];
-        entropy::random_bytes(r);
+        assert(::random_bytes(r));
         put_hex_lower(cnonce, r);
     }
     var ncs: u8[>..] = [];

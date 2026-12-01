@@ -1,7 +1,7 @@
 # httpgoose
 
 HTTP for Goose: HTTP/1.1 and HTTP/2, with HTTPS through
-[tlsgoose](https://github.com/SorinS/tlsgoose). The protocol code does no I/O: it parses and
+[goose-crypto's tls](https://github.com/SorinS/goose-crypto/tree/v0.9.6/tls). The protocol code does no I/O: it parses and
 writes byte strings, and the caller owns the sockets.
 
 | Module | What |
@@ -19,14 +19,10 @@ writes byte strings, and the caller owns the sockets.
 | `http.conn1` | HTTP/1.1 connections, server and client: events for heads, body data and ends; requests answered in order; keep-alive and close; HEAD, 1xx, 204, 304; 100-continue; body limits (413) |
 
 ```goose
-import http from "SorinS/httpgoose@v0.9.5";
-import entropy from "SorinS/entropygoose@v0.9.5";   // http needs it; the root declares it
-import net from "SorinS/netgoose@v0.9.5";
-import bignum from "SorinS/bigmongoose@v0.9.5";
-import asn1 from "SorinS/asn1goose@v0.9.5";
-import x509 from "SorinS/x509goose@v0.9.5";
-import tls from "SorinS/tlsgoose@v0.9.5";
-import ntlm from "SorinS/ntlmgoose@v0.9.5";
+import http from "SorinS/httpgoose@v0.9.6";
+import crypto from "SorinS/goose-crypto@v0.9.6";   // http needs it; the root declares it
+import net from "SorinS/netgoose@v0.9.6";
+import ntlm from "SorinS/ntlmgoose@v0.9.6";
 import http.h1;
 
 let lim = http::default_limits();
