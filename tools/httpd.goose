@@ -1,5 +1,5 @@
 // goose-httpd: an HTTP/1.1 and HTTP/2 server of static files, over TCP
-// or TLS (tlsgoose), for trying the package against real clients.
+// or TLS (goose-crypto's tls), for trying the package against real clients.
 //
 //   goose-httpd --root DIR [--listen 127.0.0.1] [--port 8080]
 //               [--cert chain.pem --key key.pem [--tls-max 1.2|1.3]]
@@ -23,9 +23,9 @@ import std;
 import os;
 import http from "..";
 import crypto from "SorinS/goose-crypto@v0.9.8";
-import net from "SorinS/netgoose@v0.9.8";
-import sys from "SorinS/osgoose@v0.9.8";
-import ntlm from "SorinS/ntlmgoose@v0.9.8";
+import net from "SorinS/goose-net@v0.9.8";
+import sys from "SorinS/goose-os@v0.9.8";
+import ntlm from "SorinS/goose-ntlm@v0.9.8";
 import http.conn1;
 import http.url;
 import http.hpack;

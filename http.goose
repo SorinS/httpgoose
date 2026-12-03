@@ -11,8 +11,8 @@ namespace http;
 
 import std;
 import crypto from "SorinS/goose-crypto@v0.9.8";
-import net from "SorinS/netgoose@v0.9.8";
-import ntlm from "SorinS/ntlmgoose@v0.9.8";
+import net from "SorinS/goose-net@v0.9.8";
+import ntlm from "SorinS/goose-ntlm@v0.9.8";
 
 // A part of the buffer a message was parsed from.
 struct Span { pos: i64, end: i64 }

@@ -1,5 +1,5 @@
 // http.client: an HTTP/1.1 client that does the I/O, over TCP or TLS
-// (tlsgoose), as Go's http.Client and Transport: a pool of connections
+// (goose-crypto's tls), as Go's http.Client and Transport: a pool of connections
 // kept open per origin, retrying a request that met a connection the
 // server had closed, timeouts, and responses read whole or as a stream.
 // Connections go directly, through an HTTP proxy (absolute-form requests,

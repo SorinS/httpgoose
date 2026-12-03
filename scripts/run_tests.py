@@ -5,7 +5,7 @@ Every test/*.goose runs under the in-process JIT at -O0 and -O2 and with
 --debug (overflow, range and bounds checks); a test passes when it exits 0
 and, if test/expected/<name>.txt exists, prints exactly that. The examples
 run once (net's own tests, net/src/net.c's among them, are
-netgoose's). --native also builds and runs the tests with the C compiler.
+goose-net's). --native also builds and runs the tests with the C compiler.
 
     python3 scripts/run_tests.py [--goose PATH] [--native] [--update] [-k NAME]
 

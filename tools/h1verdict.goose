@@ -9,8 +9,8 @@ import std;
 import os;
 import http from "..";
 import crypto from "SorinS/goose-crypto@v0.9.8";
-import net from "SorinS/netgoose@v0.9.8";
-import ntlm from "SorinS/ntlmgoose@v0.9.8";
+import net from "SorinS/goose-net@v0.9.8";
+import ntlm from "SorinS/goose-ntlm@v0.9.8";
 import http.h1;
 
 fn unhex(s: const u8[:]) -> u8[>..] {
